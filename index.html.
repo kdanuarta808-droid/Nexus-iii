@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>NEXUS III - Multi AI Hub</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1120;color:#fff;font-family:Arial,sans-serif}
+header{padding:24px 20px;background:#111c30;border-bottom:1px solid #293a55}
+.logo{font-size:28px;font-weight:bold;letter-spacing:3px}
+.sub{color:#8eb9ef;font-size:11px;letter-spacing:3px;margin-top:6px}
+main{padding:18px;max-width:600px;margin:auto}
+.panel{background:#142239;border:1px solid #293e5c;border-radius:15px;padding:17px;margin-bottom:16px}
+h3{margin:0 0 14px;font-size:16px}
+.members{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.member{background:#1e304c;padding:15px;border-radius:12px}
+.member strong{display:block;margin:8px 0}
+.status{font-size:11px;color:#70d9a0}
+.founder{margin-top:10px;background:#1e304c;padding:13px;border-radius:12px}
+textarea{width:100%;height:120px;background:#0c1628;color:white;border:1px solid #405675;border-radius:10px;padding:13px;font-size:15px;resize:vertical}
+button{border:0;border-radius:9px;padding:13px;background:#377eea;color:white;font-weight:bold;font-size:14px;cursor:pointer}
+button:active{opacity:.7}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.secondary{background:#293d59}
+.full{width:100%;margin-top:10px}
+.response{background:#1c2c43;padding:12px;border-radius:10px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+small{color:#91a9c7}
+footer{text-align:center;color:#7188a6;font-size:11px;padding:25px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">NEXUS III</div>
+  <div class="sub">THREE MINDS. ONE NETWORK.</div>
+</header>
+
+<main>
+  <section class="panel">
+    <h3>COMMAND CENTER</h3>
+    <div class="members">
+      <div class="member">
+        🧠
+        <strong>ChatGPT</strong>
+        <div class="status">AI Strategist</div>
+      </div>
+      <div class="member">
+        🤖
+        <strong>Orion</strong>
+        <div class="status">Second Opinion</div>
+      </div>
+    </div>
+    <div class="founder">👑 <strong>Founder</strong><br><small>Pemimpin NEXUS III</small></div>
+  </section>
+
+  <section class="panel">
+    <h3>💬 RUANG PERCAKAPAN</h3>
+    <textarea id="question" placeholder="Tulis pertanyaan untuk kedua AI..."></textarea>
+    <div class="buttons">
+      <button onclick="sendAI('chat')">Kirim ke ChatGPT ↗</button>
+      <button onclick="sendAI('orion')">Kirim ke Orion ↗</button>
+    </div>
+    <button class="full secondary" onclick="sendAI('all')">Salin untuk Kedua AI</button>
+    <div id="result" class="response">
+      NEXUS III siap menerima perintah, Founder.
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3>📡 STATUS SISTEM</h3>
+    <p>🟢 Dashboard: Aktif</p>
+    <p>🟡 ChatGPT: Melalui website resmi</p>
+    <p>🟡 Orion: Melalui website resmi Meta AI</p>
+    <small>Jawaban AI belum tersinkron otomatis.</small>
+  </section>
+</main>
+
+<footer>
+  NEXUS III © 2026<br>
+  BUILT FOR THE FOUNDER
+</footer>
+
+<script>
+function sendAI(target){
+  const question=document.getElementById("question").value.trim();
+  const result=document.getElementById("result");
+
+  if(!question){
+    result.textContent="Tulis pertanyaan terlebih dahulu, Founder.";
+    return;
+  }
+
+  const prompt="Saya anggota NEXUS III. Tolong jawab pertanyaan berikut:\n\n"+question;
+
+  result.textContent="Pertanyaan siap dikirim. Pilih website AI yang terbuka dan tempelkan pertanyaan.";
+
+  if(target==="chat"){
+    window.open("https://chatgpt.com/","_blank");
+    copyText(prompt);
+  }
+  else if(target==="orion"){
+    window.open("https://www.meta.ai/","_blank");
+    copyText(prompt);
+  }
+  else{
+    copyText(prompt);
+    result.textContent="Pertanyaan berhasil disalin. Kirim ke ChatGPT dan Orion secara bergantian.";
+  }
+}
+
+function copyText(text){
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).catch(()=>{});
+  }
+}
+</script>
+</body>
+</html>
