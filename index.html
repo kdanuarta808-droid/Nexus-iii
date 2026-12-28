@@ -82,39 +82,83 @@ footer{text-align:center;color:#7188a6;font-size:11px;padding:25px}
   BUILT FOR THE FOUNDER
 </footer>
 
-<script>
-function sendAI(target){
-  const question=document.getElementById("question").value.trim();
-  const result=document.getElementById("result");
 
-  if(!question){
-    result.textContent="Tulis pertanyaan terlebih dahulu, Founder.";
+<script>
+async function sendAI(target) {
+  const question = document.getElementById("question").value.trim();
+  const result = document.getElementById("result");
+
+  if (!question) {
+    result.textContent = "Tulis pertanyaan terlebih dahulu, Founder.";
     return;
   }
 
-  const prompt="Saya anggota NEXUS III. Tolong jawab pertanyaan berikut:\n\n"+question;
+  const prompt =
+    "Saya anggota NEXUS III. Tolong jawab pertanyaan berikut:\n\n" +
+    question;
 
-  result.textContent="Pertanyaan siap dikirim. Pilih website AI yang terbuka dan tempelkan pertanyaan.";
+  const urls = {
+    chat: "https://chatgpt.com/",
+    orion: "https://www.meta.ai/"
+  };
 
-  if(target==="chat"){
-    window.open("https://chatgpt.com/","_blank");
-    copyText(prompt);
+  if (target === "all") {
+    const copied = await copyText(prompt);
+
+    result.textContent = copied
+      ? "Prompt berhasil disalin. Silakan tempelkan ke ChatGPT dan Meta AI secara bergantian."
+      : "Gagal menyalin prompt. Silakan coba lagi.";
+
+    return;
   }
-  else if(target==="orion"){
-    window.open("https://www.meta.ai/","_blank");
-    copyText(prompt);
+
+  const newTab = window.open(urls[target], "_blank");
+  const copied = await copyText(prompt);
+
+  if (!newTab) {
+    result.textContent = copied
+      ? "Prompt berhasil disalin, tetapi tab AI diblokir browser. Buka website AI secara manual."
+      : "Tab AI diblokir dan prompt gagal disalin.";
+    return;
   }
-  else{
-    copyText(prompt);
-    result.textContent="Pertanyaan berhasil disalin. Kirim ke ChatGPT dan Orion secara bergantian.";
-  }
+
+  result.textContent = copied
+    ? "Prompt berhasil disalin! Silakan tempelkan ke kolom pesan AI."
+    : "Website AI berhasil dibuka, tetapi penyalinan gagal.";
 }
 
-function copyText(text){
-  if(navigator.clipboard && window.isSecureContext){
-    navigator.clipboard.writeText(text).catch(()=>{});
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (error) {
+      // Menggunakan metode cadangan.
+    }
   }
+
+  const temporary = document.createElement("textarea");
+  temporary.value = text;
+  temporary.style.position = "fixed";
+  temporary.style.opacity = "0";
+  temporary.style.left = "-9999px";
+
+  document.body.appendChild(temporary);
+  temporary.focus();
+  temporary.select();
+
+  let copied = false;
+
+  try {
+    copied = document.execCommand("copy");
+  } catch (error) {
+    copied = false;
+  }
+
+  document.body.removeChild(temporary);
+  return copied;
 }
 </script>
+
 </body>
 </html>
